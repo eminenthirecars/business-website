@@ -4,162 +4,674 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Eminent Hire Cars | Reliable Vehicle Rentals</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    * { box-sizing: border-box; }
-    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; color: #111827; line-height: 1.5; background: #f9fafb; }
-    header { display: flex; justify-content: space-between; align-items: center; padding: 16px 24px; background: #ffffff; border-bottom: 1px solid #e5e7eb; position: sticky; top: 0; z-index: 100; }
-    .logo { font-size: 1.2rem; font-weight: 800; color: #111827; }
-    .btn-call { background: #111827; color: #fff; padding: 10px 18px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.95rem; }
-    .btn-wa { background: #16a34a; color: #fff; padding: 12px 22px; border-radius: 8px; text-decoration: none; font-weight: 600; display: inline-block; border: none; cursor: pointer; font-size: 1rem; }
-    .btn-wa:hover { background: #15803d; }
+    :root {
+      --primary: #0f172a;
+      --primary-light: #1e293b;
+      --accent: #f59e0b;
+      --wa-green: #16a34a;
+      --wa-hover: #15803d;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+    }
 
-    .hero { background: #111827; color: #ffffff; padding: 56px 20px; text-align: center; }
-    .hero h1 { max-width: 700px; margin: 0 auto 12px; font-size: 2rem; }
-    .hero p { max-width: 580px; margin: 0 auto 24px; color: #d1d5db; }
-    .btn-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-    .btn-call-light { background: #ffffff; color: #111827; padding: 12px 22px; border-radius: 8px; text-decoration: none; font-weight: 600; }
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      margin: 0;
+      color: var(--text-main);
+      background: var(--bg);
+      line-height: 1.6;
+    }
 
-    .container { max-width: 960px; margin: 40px auto; padding: 0 20px; }
-    h2 { text-align: center; margin-bottom: 24px; font-size: 1.6rem; }
+    /* Navigation */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 24px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 20px; align-items: center; }
+    .nav-links a.link {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .nav-links a.link:hover { color: var(--primary); }
+    @media (max-width: 640px) { .nav-links a.link { display: none; } }
 
-    .fleet-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
-    .card { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; }
-    .badge { display: inline-block; background: #dcfce7; color: #166534; font-size: 0.78rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; margin-bottom: 10px; }
-    .card h3 { margin: 4px 0 8px; }
-    .specs { font-size: 0.9rem; color: #4b5563; margin-bottom: 16px; padding-left: 18px; }
-    .price { font-weight: 700; font-size: 1.1rem; margin-bottom: 14px; color: #111827; }
+    .btn-call {
+      background: var(--primary);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: background 0.2s;
+    }
+    .btn-call:hover { background: var(--primary-light); }
 
-    .booking-box { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 28px; max-width: 540px; margin: 48px auto; }
-    .form-group { margin-bottom: 14px; }
-    label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 4px; }
-    input, select { width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 1rem; }
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff;
+      padding: 72px 20px 80px;
+      text-align: center;
+    }
+    .hero-pill {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.15);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      max-width: 740px;
+      margin: 0 auto 16px;
+      font-size: clamp(1.9rem, 4vw, 2.85rem);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      max-width: 600px;
+      margin: 0 auto 30px;
+      color: #cbd5e1;
+      font-size: 1.05rem;
+    }
+    .btn-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn-wa {
+      background: var(--wa-green);
+      color: #fff;
+      padding: 13px 24px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: transform 0.15s, background 0.2s;
+    }
+    .btn-wa:hover { background: var(--wa-hover); transform: translateY(-1px); }
+    .btn-waitlist {
+      background: #475569;
+      color: #fff;
+      padding: 13px 24px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      transition: background 0.2s;
+    }
+    .btn-waitlist:hover { background: #334155; }
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 13px 24px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+    .btn-outline-light:hover { background: rgba(255, 255, 255, 0.16); }
 
-    footer { text-align: center; padding: 28px 20px; color: #6b7280; font-size: 0.9rem; border-top: 1px solid #e5e7eb; background: #ffffff; }
-    .float-wa { position: fixed; right: 20px; bottom: 20px; background: #25d366; color: #fff; padding: 13px 20px; border-radius: 999px; text-decoration: none; font-weight: 700; box-shadow: 0 6px 16px rgba(0,0,0,0.2); z-index: 200; }
+    /* Trust Strip */
+    .trust-strip {
+      max-width: 960px;
+      margin: -34px auto 40px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .trust-item {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+    }
+    .trust-item strong { display: block; font-size: 0.98rem; color: var(--primary); margin-bottom: 2px; }
+    .trust-item span { font-size: 0.86rem; color: var(--text-muted); }
+
+    /* Main Container */
+    .container { max-width: 1020px; margin: 48px auto; padding: 0 20px; }
+    .section-header { text-align: center; margin-bottom: 28px; }
+    .section-header h2 { font-size: 1.85rem; font-weight: 800; margin: 0 0 8px; letter-spacing: -0.02em; }
+    .section-header p { color: var(--text-muted); margin: 0; }
+
+    /* Filter Tabs */
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+    .filter-btn {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* Fleet Cards */
+    .fleet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 22px;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+    }
+    .card-banner {
+      background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
+      height: 155px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #334155;
+      font-weight: 700;
+      font-size: 0.9rem;
+      position: relative;
+    }
+    .card-banner .car-icon { font-size: 2.6rem; margin-bottom: 4px; }
+    .badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: #ffffff;
+      color: var(--primary);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+
+    /* Availability Status Pill */
+    .status-pill {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+    .status-available {
+      background: #dcfce7;
+      color: #166534;
+    }
+    .status-available .dot {
+      width: 7px;
+      height: 7px;
+      background: #16a34a;
+      border-radius: 50%;
+    }
+    .status-booked {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+    .status-booked .dot {
+      width: 7px;
+      height: 7px;
+      background: #dc2626;
+      border-radius: 50%;
+    }
+
+    .card-body { padding: 22px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .card h3 { margin: 0 0 8px; font-size: 1.2rem; font-weight: 700; }
+    .specs {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin: 0 0 18px;
+      padding-left: 18px;
+    }
+    .specs li { margin-bottom: 4px; }
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      margin-bottom: 14px;
+    }
+    .price { font-weight: 800; font-size: 1.25rem; color: var(--primary); }
+    .price small { font-size: 0.85rem; font-weight: 500; color: var(--text-muted); }
+
+    /* Quote Form */
+    .booking-section {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 32px;
+      max-width: 580px;
+      margin: 64px auto;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 520px) { .form-grid { grid-template-columns: 1fr; } }
+    .form-group { margin-bottom: 16px; }
+    label { display: block; font-weight: 600; font-size: 0.88rem; margin-bottom: 6px; color: var(--primary); }
+    input, select {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.98rem;
+      font-family: inherit;
+      background: #f8fafc;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #ffffff;
+    }
+    .estimate-box {
+      background: #f1f5f9;
+      border-radius: 10px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    .estimate-box span { font-size: 0.9rem; font-weight: 600; color: var(--text-muted); }
+    .estimate-box strong { font-size: 1.3rem; font-weight: 800; color: var(--primary); }
+
+    /* Footer */
+    footer {
+      background: var(--primary);
+      color: #cbd5e1;
+      padding: 44px 20px;
+      text-align: center;
+      font-size: 0.92rem;
+    }
+    footer strong { color: #ffffff; font-size: 1.1rem; }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin: 16px 0;
+    }
+    .footer-links a {
+      color: #ffffff;
+      text-decoration: none;
+      background: rgba(255,255,255,0.1);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+    .footer-links a:hover { background: rgba(255,255,255,0.2); }
+
+    /* Floating WhatsApp */
+    .float-wa {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: #25d366;
+      color: #fff;
+      padding: 13px 20px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.35);
+      z-index: 200;
+      transition: transform 0.2s;
+    }
+    .float-wa:hover { transform: scale(1.04); }
   </style>
 </head>
 <body>
 
   <header>
-    <div class="logo">Eminent Hire Cars</div>
-    <a href="tel:+67571306637" class="btn-call">Call Now</a>
+    <div class="logo">Eminent<span>Hire</span>Cars</div>
+    <div class="nav-links">
+      <a href="#fleet" class="link">Our Fleet</a>
+      <a href="#quote" class="link">Instant Quote</a>
+      <a href="tel:+67571306637" class="btn-call">Call Now</a>
+    </div>
   </header>
 
   <section class="hero">
-    <h1>Clean, Reliable Hire Cars Ready When You Are</h1>
-    <p>Daily, weekly, and corporate vehicle rentals with airport pickup and flexible rates. Book directly via WhatsApp or phone in seconds.</p>
+    <div class="hero-pill">Fast &bull; Reliable &bull; Flexible Rates</div>
+    <h1>Drive With Confidence Anywhere You Go</h1>
+    <p>Clean, serviced sedans, 4WD double cabs, and commuter buses for business trips, airport transfers, and daily rentals. Book instantly on WhatsApp.</p>
     <div class="btn-row">
-      <a href="https://wa.me/67571306637?text=Hi%2C%20I%27d%20like%20to%20check%20car%20availability." target="_blank" rel="noopener noreferrer" class="btn-wa">Book on WhatsApp</a>
-      <a href="tel:+67571306637" class="btn-call-light">Call +675 7130 6637</a>
+      <a href="https://wa.me/67571306637?text=Hi%20Eminent%20Hire%20Cars%2C%20I%27d%20like%20to%20check%20car%20availability." target="_blank" rel="noopener noreferrer" class="btn-wa">Chat on WhatsApp</a>
+      <a href="#quote" class="btn-outline-light">Calculate Rental Quote</a>
     </div>
   </section>
 
-  <div class="container">
-    <h2>Our Fleet</h2>
-    <div class="fleet-grid">
+  <div class="trust-strip">
+    <div class="trust-item">
+      <strong>Live Fleet Availability</strong>
+      <span>Check which vehicles are ready for pickup today</span>
+    </div>
+    <div class="trust-item">
+      <strong>Self-Drive or Chauffeur</strong>
+      <span>Flexible options for personal or corporate travel</span>
+    </div>
+    <div class="trust-item">
+      <strong>Airport & City Pickup</strong>
+      <span>Choose your preferred pickup point at booking</span>
+    </div>
+  </div>
 
-      <div class="card">
-        <div>
+  <div class="container" id="fleet">
+    <div class="section-header">
+      <h2>Explore Our Fleet</h2>
+      <p>Check live availability below and reserve directly via WhatsApp.</p>
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterFleet('all', this)">All Vehicles</button>
+      <button class="filter-btn" onclick="filterFleet('available', this)">Available Now Only</button>
+      <button class="filter-btn" onclick="filterFleet('sedan', this)">Sedans</button>
+      <button class="filter-btn" onclick="filterFleet('4wd', this)">4WD / SUVs</button>
+      <button class="filter-btn" onclick="filterFleet('bus', this)">Buses & Vans</button>
+    </div>
+
+    <div class="fleet-grid" id="fleetGrid">
+
+      <!-- VEHICLE 1: Change data-status="available" to "booked" whenever rented out -->
+      <div class="card" data-category="Ford Ranger" data-status="available">
+        <div class="card-banner">
           <span class="badge">City & Business</span>
-          <h3>Ford Ranger</h3>
-          <ul class="specs">
-            <li>5 Seats • Automatic • A/C</li>
-            <li>Fuel-efficient for city errands & airport run, Fully Serviced</li>
-            <li>Self-drive or chauffeur option</li>
-          </ul>
+          <span class="status-pill status-available"><span class="dot"></span>Available Now</span>
+          <div class="car-icon">&#128663;</div>
+          <span>Ford Ranger</span>
         </div>
-        <div>
-          <div class="price">From K700 / day</div>
-          <a href="https://wa.me/67571306637?text=Hi%2C%20I%20want%20to%20book%20a%20Compact%20Sedan." target="_blank" rel="noopener noreferrer" class="btn-wa" style="width:100%; text-align:center;">Book Sedan on WhatsApp</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <div>
-          <span class="badge">All-Terrain</span>
-          <h3>Toyota Land-Cruiser 10-seater (Blue)</h3>
-          <ul class="specs">
-            <li>10 Seats • 4x4 Manual • A/C</li>
-            <li>Built for rugged roads & site visits</li>
-            <li>Fully Serviced</li>
-          </ul>
-        </div>
-        <div>
-          <div class="price">From K850 / day</div>
-          <a href="https://wa.me/67571306637?text=Hi%2C%20I%20want%20to%20book%20a%204WD%20SUV%20%2F%20Double%20Cab." target="_blank" rel="noopener noreferrer" class="btn-wa" style="width:100%; text-align:center;">Book 4WD on WhatsApp</a>
+        <div class="card-body">
+          <div>
+            <h3>Executive</h3>
+            <ul class="specs">
+              <li>5 Seats &bull; Automatic &bull; Cold A/C</li>
+              <li>Fuel-efficient for city meetings & errands</li>
+              <li>Self-drive or professional driver available</li>
+            </ul>
+          </div>
+          <div>
+            <div class="price-row">
+              <span class="price">K700 <small>/ day</small></span>
+            </div>
+            <a href="https://wa.me/67571306637?text=Hi%20Eminent%20Hire%20Cars%2C%20I%20want%20to%20book%20an%20Executive%20Compact%20Sedan." target="_blank" rel="noopener noreferrer" class="btn-wa" style="width:100%;">Book Sedan on WhatsApp</a>
+          </div>
         </div>
       </div>
 
-      <div class="card">
-        <div>
-          <span class="badge">All-Terrain </span>
-          <h3>Toyota Land-Cruiser 10-seater (White)</h3>
-          <ul class="specs">
-            <li>10 Seats • 4x4 Manual• A/C </li>
-            <li>Built for rugged roads & site visits</li>
-            <li>Fully Serviced</li>
-          </ul>
+      <!-- VEHICLE 2 -->
+      <div class="card" data-category="4wd" data-status="available">
+        <div class="card-banner">
+          <span class="badge">Most Popular</span>
+          <span class="status-pill status-available"><span class="dot"></span>Available Now</span>
+          <div class="car-icon">&#128665;</div>
+          <span>4WD Double Cab / SUV</span>
         </div>
-        <div>
-          <div class="price">From K850 / day</div>
-          <a href="https://wa.me/67571306637?text=Hi%2C%20I%20want%20to%20book%20a%2015-Seater%20Bus." target="_blank" rel="noopener noreferrer" class="btn-wa" style="width:100%; text-align:center;">Book Bus on WhatsApp</a>
+        <div class="card-body">
+          <div>
+            <h3>4WD Double Cab / SUV</h3>
+            <ul class="specs">
+              <li>5–7 Seats &bull; 4x4 &bull; High Ground Clearance</li>
+              <li>Built for tough roads, field work & site visits</li>
+              <li>Comprehensive insurance included</li>
+            </ul>
+          </div>
+          <div>
+            <div class="price-row">
+              <span class="price">K450 <small>/ day</small></span>
+              <small>Corporate rates</small>
+            </div>
+            <a href="https://wa.me/6757XXXXXXX?text=Hi%20Eminent%20Hire%20Cars%2C%20I%20want%20to%20book%20a%204WD%20Double%20Cab%20%2F%20SUV." target="_blank" rel="noopener noreferrer" class="btn-wa" style="width:100%;">Book 4WD on WhatsApp</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- VEHICLE 3 (Example set to "booked" — change data-status to "available" when returned) -->
+      <div class="card" data-category="bus" data-status="booked">
+        <div class="card-banner">
+          <span class="badge">Group & Corporate</span>
+          <span class="status-pill status-booked"><span class="dot"></span>Booked Out</span>
+          <div class="car-icon">&#128656;</div>
+          <span>15-Seater Commuter Bus</span>
+        </div>
+        <div class="card-body">
+          <div>
+            <h3>15-Seater Commuter Bus</h3>
+            <ul class="specs">
+              <li>15 Seats &bull; Dual A/C &bull; Ample Luggage Space</li>
+              <li>Ideal for staff transport, events & group tours</li>
+              <li>Experienced driver option included</li>
+            </ul>
+          </div>
+          <div>
+            <div class="price-row">
+              <span class="price">K600 <small>/ day</small></span>
+              <small>Contract hire</small>
+            </div>
+            <a href="https://wa.me/6757XXXXXXX?text=Hi%20Eminent%20Hire%20Cars%2C%20when%20is%20the%2015-Seater%20Commuter%20Bus%20next%20available%3F" target="_blank" rel="noopener noreferrer" class="btn-waitlist" style="width:100%;">Ask Next Available Date</a>
+          </div>
         </div>
       </div>
 
     </div>
 
-    <!-- Instant WhatsApp Quote Form -->
-    <div class="booking-box">
-      <h2 style="margin-top:0;">Request an Instant Quote</h2>
+    <!-- Instant WhatsApp Quote Calculator -->
+    <div class="booking-section" id="quote">
+      <div class="section-header" style="margin-bottom:20px;">
+        <h2>Instant Rental Quote</h2>
+        <p>Select your vehicle, pickup location, and dates to send your booking request to WhatsApp.</p>
+      </div>
       <form onsubmit="sendToWhatsApp(event)">
         <div class="form-group">
-          <label for="clientName">Your Name</label>
-          <input type="text" id="clientName" placeholder="e.g. John Kila" required />
+          <label for="clientName">Your Name / Company</label>
+          <input type="text" id="clientName" placeholder="e.g. Sarah Kila" required />
         </div>
+
         <div class="form-group">
-          <label for="vehicleType">Vehicle Type</label>
-          <select id="vehicleType">
-            <option value="Ford Ranger">Compact Sedan</option>
-            <option value="Toyota Land-Cruiser">10-Seater</option>
-            <option value="Toyota Land-Cruiser">10-Seater</option>
+          <label for="vehicleType">Select Vehicle</label>
+          <select id="vehicleType" onchange="updateEstimate()">
+            <option value="Executive Compact Sedan (Available)" data-rate="250">Executive Compact Sedan — K250/day (Available)</option>
+            <option value="4WD Double Cab / SUV (Available)" data-rate="450">4WD Double Cab / SUV — K450/day (Available)</option>
+            <option value="15-Seater Commuter Bus (Booked Out - Advance Request)" data-rate="600">15-Seater Commuter Bus — K600/day (Currently Booked)</option>
           </select>
         </div>
+
         <div class="form-group">
-          <label for="pickupDate">Pickup Date</label>
-          <input type="date" id="pickupDate" required />
+          <label for="pickupLocation">Pickup Location</label>
+          <select id="pickupLocation" onchange="toggleCustomLocation()">
+            <option value="Jacksons International Airport">Jacksons International Airport</option>
+            <option value="Port Moresby CBD / Town">Port Moresby CBD / Town</option>
+            <option value="Waigani / Gordons">Waigani / Gordons</option>
+            <option value="Eminent Hire Cars Depot">Eminent Hire Cars Depot</option>
+            <option value="Custom Address">Other (Hotel / Office Delivery)</option>
+          </select>
         </div>
+
+        <div class="form-group" id="customLocationGroup" style="display:none;">
+          <label for="customAddress">Enter Pickup Address / Hotel Name</label>
+          <input type="text" id="customAddress" placeholder="e.g. Holiday Inn Waigani, Lobby" />
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="pickupDate">Pickup Date</label>
+            <input type="date" id="pickupDate" required />
+          </div>
+          <div class="form-group">
+            <label for="days">Number of Days</label>
+            <input type="number" id="days" min="1" value="1" oninput="updateEstimate()" required />
+          </div>
+        </div>
+
         <div class="form-group">
-          <label for="days">Number of Days</label>
-          <input type="number" id="days" min="1" value="1" required />
+          <label for="driverOption">Rental Option</label>
+          <select id="driverOption">
+            <option value="Self-Drive">Self-Drive</option>
+            <option value="With Chauffeur / Driver">With Chauffeur / Driver</option>
+          </select>
         </div>
-        <button type="submit" class="btn-wa" style="width:100%;">Send Booking Request via WhatsApp</button>
+
+        <div class="estimate-box">
+          <span>Estimated Total:</span>
+          <strong id="totalEstimate">K250</strong>
+        </div>
+
+        <button type="submit" class="btn-wa" style="width:100%;">Send Quote Request to WhatsApp</button>
       </form>
     </div>
   </div>
 
   <footer>
-    <p><strong>Eminent Hire Cars</strong> • Open Mon–Sun, 7:00 AM – 7:00 PM</p>
-    <p>Phone / WhatsApp: <a href="tel:+67571306637">+675 7130 6637</a></p>
+    <strong>Eminent Hire Cars</strong>
+    <p>Open Mon–Sun &bull; 7:00 AM – 7:00 PM</p>
+    <div class="footer-links">
+      <a href="https://wa.me/6757XXXXXXX" target="_blank" rel="noopener noreferrer">WhatsApp Us</a>
+      <a href="tel:+6757XXXXXXX">Call +675 7XXX XXXX</a>
+      <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Follow on Facebook</a>
+    </div>
+    <p style="font-size:0.8rem; color:#94a3b8; margin-top:20px;">&copy; 2026 Eminent Hire Cars. All rights reserved.</p>
   </footer>
 
-  <a href="https://wa.me/67571306637?text=Hi%2C%20I%20have%20a%20question%20about%20hiring%20a%20car." target="_blank" rel="noopener noreferrer" class="float-wa">💬 WhatsApp Us</a>
+  <a href="https://wa.me/6757XXXXXXX?text=Hi%20Eminent%20Hire%20Cars%2C%20I%20have%20a%20question." target="_blank" rel="noopener noreferrer" class="float-wa">WhatsApp Us</a>
 
   <script>
+    // Filter fleet cards by category or live availability
+    function filterFleet(filter, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.querySelectorAll('.card').forEach(card => {
+        if (filter === 'all') {
+          card.style.display = 'flex';
+        } else if (filter === 'available') {
+          card.style.display = card.dataset.status === 'available' ? 'flex' : 'none';
+        } else {
+          card.style.display = card.dataset.category === filter ? 'flex' : 'none';
+        }
+      });
+    }
+
+    // Show/hide custom pickup address input
+    function toggleCustomLocation() {
+      const loc = document.getElementById("pickupLocation").value;
+      const customGroup = document.getElementById("customLocationGroup");
+      const customInput = document.getElementById("customAddress");
+
+      if (loc === "Custom Address") {
+        customGroup.style.display = "block";
+        customInput.required = true;
+      } else {
+        customGroup.style.display = "none";
+        customInput.required = false;
+      }
+    }
+
+    // Calculate live price estimate
+    function updateEstimate() {
+      const select = document.getElementById("vehicleType");
+      const rate = Number(select.options[select.selectedIndex].dataset.rate || 0);
+      const days = Math.max(1, Number(document.getElementById("days").value || 1));
+      document.getElementById("totalEstimate").textContent = "K" + (rate * days).toLocaleString();
+    }
+
+    // Format and open WhatsApp message
     function sendToWhatsApp(event) {
       event.preventDefault();
-      // Replace with your WhatsApp number (no '+' or spaces)
-      const businessNumber = "67571306637";
-      
+      // Replace with your business WhatsApp number (no '+' or spaces)
+      const businessNumber = "6757XXXXXXX";
+
       const name = document.getElementById("clientName").value;
       const vehicle = document.getElementById("vehicleType").value;
+      const locSelect = document.getElementById("pickupLocation").value;
+      const customAddr = document.getElementById("customAddress").value.trim();
+      const finalLocation = (locSelect === "Custom Address" && customAddr) ? customAddr : locSelect;
+
       const date = document.getElementById("pickupDate").value;
       const days = document.getElementById("days").value;
+      const option = document.getElementById("driverOption").value;
+      const estimate = document.getElementById("totalEstimate").textContent;
 
-      const message = `Hi, I'd like to request a hire car booking:\n` +
+      const message = `Hi Eminent Hire Cars, I'd like to request a booking:\n` +
                       `• Name: ${name}\n` +
                       `• Vehicle: ${vehicle}\n` +
+                      `• Pickup Location: ${finalLocation}\n` +
+                      `• Option: ${option}\n` +
                       `• Pickup Date: ${date}\n` +
-                      `• Duration: ${days} day(s)`;
+                      `• Duration: ${days} day(s)\n` +
+                      `• Estimated Total: ${estimate}`;
 
       const url = `https://wa.me/${businessNumber}?text=${encodeURIComponent(message)}`;
       window.open(url, "_blank", "noopener,noreferrer");
